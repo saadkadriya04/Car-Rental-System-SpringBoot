@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="/Dashboard.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="/Images/logo.png" alt="Car Rental Logo" />
+      </div>
+      <div class="link">
+        <a href="parents.html">Home</a>
+        <a href="Pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <a href="Index.html" id="logoutBtn">Logout</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="user-section">
+    <h1>Welcome, <span id="username"></span></h1>
+    <h2>Your Reservations</h2>
+    <div id="reservationList">
+      <!-- User reservations will be displayed here -->
+    </div>
+  </section>
+
+   <script src="Dashboard.js"></script>
+  <!--<script src="payment.js"></script> -->
+</body>
+</html>

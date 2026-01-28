@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Reservation</title>
+    <link rel="stylesheet" href="Pricing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Specific styles for reservation layout */
+        .reservation-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 40px;
+        }
+        .car-image-large {
+            flex: 1;
+            max-width: 50%;
+        }
+        .car-image-large img {
+            width: 100%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .reservation-details {
+            flex: 1;
+        }
+        .reservation-details h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .price-tag {
+            font-size: 1.5rem;
+            color: #4481eb;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: block;
+        }
+        .specs {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        .specs li {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        .specs i {
+            width: 25px;
+            color: #4481eb;
+        }
+        .book-btn {
+            background: #4481eb;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .book-btn:hover {
+            background: #3a70c9;
+        }
+
+        @media (max-width: 768px) {
+            .reservation-container {
+                flex-direction: column;
+            }
+            .car-image-large {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Navbar -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/Images/logo.png" alt="Car Rental Logo" />
+        </div>
+        <div class="link">
+            <a href="parents.html">Home</a>
+            <a href="Pricing.html" >Pricing</a>
+            <a href="Reservation.html" class="active">Reservation</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <div class="auth-btns" id="auth-container">
+            <button class="btn-in" onclick="window.location.href='/Index.html'">Sign In</button>
+            <button class="btn-up" onclick="window.location.href='/Index.html'">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<section class="hero" style="padding: 40px 20px;">
+    <h1>Confirm Reservation</h1>
+    <p>Review the details and book your ride.</p>
+</section>
+
+<!-- Main Reservation Content -->
+<div class="reservation-container">
+    <div class="car-image-large">
+        <img id="carImage" src="" alt="Car Image">
+    </div>
+
+    <div class="reservation-details">
+        <h2 id="carName">Loading Car...</h2>
+        <span class="price-tag">₹<span id="carPrice">0</span> / day</span>
+
+        <ul class="specs">
+            <li><i class="fas fa-car"></i> Type: <span id="carType">Loading...</span></li>
+            <li><i class="fas fa-gas-pump"></i> Fuel: Petrol (Standard)</li>
+            <li><i class="fas fa-cogs"></i> Transmission: Automatic</li>
+            <li><i class="fas fa-chair"></i> Seats: 4 Seater</li>
+            <!-- Location Display -->
+            <li><i class="fas fa-map-marker-alt"></i> Location: <span id="carLocationDisplay">Loading...</span></li>
+        </ul>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display:block; margin-bottom:5px; font-weight:600;">Pickup Location:</label>
+            <!-- Read-only field showing the car's location -->
+            <input type="text" id="pickupLocation" readonly style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px; background-color: #f9f9f9; color:#555;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display:block; margin-bottom:5px; font-weight:600;">Return Location:</label>
+            <!-- User selects return location -->
+            <select id="returnLocation" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+                <option value="" disabled>Select Return Location</option>
+                <option value="Nabarangpur">Nabarangpur</option>
+                <option value="Dharamgarh">Dharamgarh</option>
+                <option value="Jeypore">Jeypore</option>
+                <option value="Bhubaneswar">Bhubaneswar</option>
+                <option value="Cuttack">Cuttack</option>
+                <option value="Puri">Puri</option>
+            </select>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display:block; margin-bottom:5px; font-weight:600;">Pickup Date:</label>
+            <input type="date" id="pickupDate" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <label style="display:block; margin-bottom:5px; font-weight:600;">Return Date:</label>
+            <input type="date" id="returnDate" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px;">
+        </div>
+
+        <button id="reserveBtn" class="book-btn">Proceed to Payment</button>
+    </div>
+</div>
+
+<script src="Reservation.js"></script>
+</body>
+</html>

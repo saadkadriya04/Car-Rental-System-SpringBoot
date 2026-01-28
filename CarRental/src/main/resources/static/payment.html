@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment</title>
+    <!-- Reusing your existing styles -->
+    <link rel="stylesheet" href="Pricing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* Specific styles for payment page */
+        .payment-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .payment-header {
+            margin-bottom: 30px;
+        }
+        .payment-header h2 {
+            color: #333;
+            font-size: 2rem;
+        }
+        .amount-display {
+            font-size: 2.5rem;
+            color: #4481eb;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+        .booking-summary {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+        .booking-summary p {
+            margin: 10px 0;
+            color: #555;
+            font-size: 1.1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        .pay-btn {
+            background: #28a745; /* Green for payment */
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            width: 100%;
+        }
+        .pay-btn:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        .pay-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        #payment-message {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+    </style>
+</head>
+<body>
+
+<!-- Simplified Navbar for Payment Page -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/Images/logo.png" alt="Car Rental Logo" />
+        </div>
+        <div class="link">
+            <!-- User can go back to dashboard if they cancel -->
+            <a href="dashboard.html">Cancel & Return to Dashboard</a>
+        </div>
+    </nav>
+</header>
+
+<div class="payment-container">
+    <div class="payment-header">
+        <i class="fas fa-lock" style="font-size: 3rem; color: #4481eb; margin-bottom: 15px;"></i>
+        <h2>Secure Checkout</h2>
+        <p>Complete your booking for <span id="carName">Loading...</span></p>
+    </div>
+
+    <div class="booking-summary">
+        <div class="amount-display">₹<span id="totalAmount">0.00</span></div>
+        <p><strong>Booking ID:</strong> <span id="bookingId">...</span></p>
+        <p><strong>Pickup:</strong> <span id="pickupDate">...</span></p>
+        <p><strong>Return:</strong> <span id="returnDate">...</span></p>
+    </div>
+
+    <button id="pay-button" class="pay-btn">
+        <i class="fas fa-credit-card"></i> Pay Now
+    </button>
+
+    <div id="payment-message"></div>
+</div>
+
+<!--
+  IMPORTANT: Add the Payment Gateway Script
+  (Example: Razorpay. If using Paytm, include their script instead)
+-->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script src="payment.js"></script>
+
+</body>
+</html>

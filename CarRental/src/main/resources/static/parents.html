@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Rental Home</title>
+    <!-- Reusing Pricing.css for consistent styling of car cards -->
+    <link rel="stylesheet" href="Pricing.css">
+    <link rel="stylesheet" href="parents.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<!-- Header / Navbar -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/Images/logo.png" alt="Car Rental Logo" />
+        </div>
+        <div class="link">
+            <a href="parents.html" class="active">Home</a>
+            <a href="Pricing.html">Pricing</a>
+            <a href="Reservation.html">Reservation</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <!-- ADDED ID HERE -->
+        <div class="auth-btns" id="auth-container">
+            <button class="btn-in" onclick="window.location.href='/Index.html'">Sign In</button>
+            <button class="btn-up" onclick="window.location.href='/Index.html'">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Drive Your Dream Car Today</h1>
+        <p>Affordable car rentals at your fingertips. Pick your car, book online, and enjoy the ride.</p>
+        <button onclick="window.location.href='Pricing.html'" class="hero-btn">View Cars</button>
+    </div>
+</section>
+
+<!-- Featured Cars Section (Dynamic) -->
+<section class="featured-cars">
+    <h2>Featured Cars</h2>
+    <!-- Dynamic Grid -->
+    <div class="car-grid" id="featured-car-grid">
+        <p id="loading-message" style="text-align: center; width: 100%;">Loading cars...</p>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step">
+            <i class="fas fa-car"></i>
+            <h3>Select Your Car</h3>
+            <p>Choose from a wide range of vehicles for your journey.</p>
+        </div>
+        <div class="step">
+            <i class="fas fa-calendar-alt"></i>
+            <h3>Choose Dates</h3>
+            <p>Select rental start and end dates easily.</p>
+        </div>
+        <div class="step">
+            <i class="fas fa-credit-card"></i>
+            <h3>Make Payment</h3>
+            <p>Secure and fast online payment options.</p>
+        </div>
+        <div class="step">
+            <i class="fas fa-road"></i>
+            <h3>Drive Away</h3>
+            <p>Pick up your car and enjoy a smooth ride.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2025 Car Rental. All rights reserved.</p>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script src="parents.js"></script>
+</body>
+</html>

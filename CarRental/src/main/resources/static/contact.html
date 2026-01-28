@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us</title>
+    <!-- Link to updated CSS -->
+    <link rel="stylesheet" href="contact.css" />
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+</head>
+<body>
+<!-- Navbar -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/Images/logo.png" alt="Car Rental Logo" />
+        </div>
+        <div class="link">
+            <a href="parents.html">Home</a>
+            <a href="Pricing.html">Pricing</a>
+            <a href="Reservation.html">Reservation</a>
+            <a href="contact.html" class="active">Contact</a>
+        </div>
+        <!-- ID for dynamic updates -->
+        <div class="auth-btns" id="auth-container">
+            <button class="btn-in" onclick="window.location.href='/Index.html'">Sign In</button>
+            <button class="btn-up" onclick="window.location.href='/Index.html'">Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<!-- Main Container -->
+<div class="container">
+    <div class="forms-container">
+        <div class="contact-form-wrapper">
+            <form class="contact-form">
+                <h2 class="title">Get in Touch</h2>
+                <div class="input-field">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Your Name" required />
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Your Email" required />
+                </div>
+                <div class="input-field">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" placeholder="Phone Number" />
+                </div>
+                <div class="input-field textarea-field">
+                    <i class="fas fa-comment"></i>
+                    <textarea placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn solid">Send Message</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Side Panel -->
+    <div class="panels-container">
+        <div class="panel left-panel">
+            <div class="content">
+                <h3>Need Assistance?</h3>
+                <p>
+                    We're here to help you with bookings, rentals, and support.
+                    Reach out anytime and we'll get back to you quickly.
+                </p>
+            </div>
+            <img src="/Images/contact.svg" class="image" alt="Contact Illustration" />
+        </div>
+    </div>
+</div>
+
+<!-- Link to updated JS -->
+<script src="contact.js"></script>
+</body>
+</html>

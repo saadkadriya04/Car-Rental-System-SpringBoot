@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Links to your admin.css file -->
+    <link rel="stylesheet" href="admin.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+
+<!-- Sidebar Navigation -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <h3><i class="fas fa-shield-halved"></i> Admin Panel</h3>
+    </div>
+    <ul class="nav-links">
+        <li>
+            <a href="#" id="nav-cars" class="active">
+                <i class="fas fa-car"></i> Manage Cars
+            </a>
+        </li>
+        <li>
+            <a href="#" id="nav-bookings">
+                <i class="fas fa-calendar-check"></i> Monitor Bookings
+            </a>
+        </li>
+        <li>
+            <a href="#" id="nav-users">
+                <i class="fas fa-users"></i> Manage Users
+            </a>
+        </li>
+        <!-- This is the link your JS was looking for -->
+        <li>
+            <a href="#" id="nav-messages">
+                <i class="fas fa-envelope"></i> User Messages
+            </a>
+        </li>
+        <li>
+            <a href="#" id="nav-logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </li>
+    </ul>
+</aside>
+
+<!-- Main Content Area -->
+<main class="content">
+    <div class="content-header">
+        <h1 id="content-title">Manage Cars</h1>
+        <!-- This button opens the modal -->
+        <button class="btn btn-primary" id="add-car-btn">
+            <i class="fas fa-plus"></i> Add New Car
+        </button>
+    </div>
+
+    <section id="content-area">
+        <!-- JavaScript will inject content here (tables, etc.) -->
+        <p>Loading data...</p>
+    </section>
+</main>
+
+<!--
+  Modal (Pop-up) for Adding a New Car
+  This is hidden by default.
+-->
+<div id="addCarModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn">&times;</span>
+        <h2>Add New Car</h2>
+
+        <!--
+          This form is set up for file uploads via admin.js logic.
+        -->
+        <form id="add-car-form">
+            <div class="form-group">
+                <label for="carBrand">Brand</label>
+                <input type="text" id="carBrand" placeholder="e.g., Toyota" required>
+            </div>
+            <div class="form-group">
+                <label for="carModel">Model</label>
+                <input type="text" id="carModel" placeholder="e.g., Camry" required>
+            </div>
+            <div class="form-group">
+                <label for="carType">Type</label>
+                <input type="text" id="carType" placeholder="e.g., Sedan" required>
+            </div>
+            <div class="form-group">
+                <label for="carPrice">Price Per Day</label>
+                <input type="number" id="carPrice" placeholder="e.g., 1500" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Seats">No. of seats</label>
+                <input type="number" id="Seats" placeholder="e.g., 5" min="2" max="8" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Transmission">Transmission type</label>
+                <input type="text" id="Transmission" placeholder="e.g., Automatic"  required>
+            </div>
+            <div class="form-group">
+                <label for="Fuel">Fuel type</label>
+                <input type="text" id="Fuel" placeholder="e.g., Automatic"  required>
+            </div>
+
+            <!-- Quantity Field (New) -->
+            <div class="form-group">
+                <label for="carQuantity">Quantity (Units)</label>
+                <input type="number" id="carQuantity" placeholder="e.g., 5" min="1" required>
+            </div>
+
+            <!-- Location Field (New) -->
+            <div class="form-group">
+                <label for="carLocation">Location</label>
+                <select id="carLocation" required style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="Dharamgarh">Dharamgarh</option>
+                    <option value="Nabarangpur">Nabarangpur</option>
+                    <option value="Downtown">Downtown</option>
+                    <option value="Bhubaneswar">Bhubaneswar</option>
+                    <option value="Cuttack">Cuttack</option>
+                    <option value="Puri">Puri</option>
+                </select>
+            </div>
+
+            <!-- Image Upload Field -->
+            <div class="form-group">
+                <label for="carImageFile">Car Image</label>
+                <input type="file" id="carImageFile" accept="image/png, image/jpeg" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Car</button>
+        </form>
+    </div>
+</div>
+
+<!-- Links to the admin.js file -->
+<script src="admin.js"></script>
+</body>
+</html>

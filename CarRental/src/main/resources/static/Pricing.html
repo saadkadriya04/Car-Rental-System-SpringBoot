@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing</title>
+    <link rel="stylesheet" href="Pricing.css" />
+    <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+</head>
+<body>
+<!-- Navbar (remains the same) -->
+<!-- Navbar -->
+<header>
+    <nav class="navbar">
+        <div class="logo">
+            <img src="/Images/logo.png" alt="Car Rental Logo" />
+        </div>
+        <div class="link">
+            <a href="parents.html">Home</a>
+            <a href="Pricing.html" class="active">Pricing</a>
+            <a href="Reservation.html">Reservation</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <!--
+          FIX: Added id="auth-container"
+          This allows Pricing.js to find this div and
+          replace its content based on login status.
+        -->
+        <div class="auth-btns" id="auth-container">
+            <button class="btn-in" onclick="window.location.href='/Index.html'">Sign In</button>
+            <button class="btn-up" onclick="window.location.href='/Index.html'">Sign Up</button>
+        </div>
+
+    </nav>
+</header>
+<section class="pricing-section">
+    <!--
+      FIX: The static car cards are removed.
+      The 'car-grid' div is now an empty container that
+      Pricing.js will fill with cars from the database.
+    -->
+    <!-- Location Filter -->
+    <div class="filter-container" style="text-align: right; margin-bottom: 30px;">
+        <label for="locationSelect" style="font-size: 1.2rem; font-weight: bold; margin-right: 10px;">Pickup Location:</label>
+        <select id="locationSelect" style="padding: 10px; font-size: 1rem; border-radius: 5px; border: 1px transparent;">
+            <option value="All">All Locations</option>
+            <option value="Bhubaneswar">Bhubaneswar</option>
+            <option value="Cuttack">Cuttack</option>
+            <option value="Puri">Puri</option>
+            <option value="Nabarangpur">Nabarangpur</option>
+            <option value="Dharamgarh">Dharamgarh</option>
+        </select>
+    </div>
+
+    <div class="car-grid" id="car-grid-container">
+        <p id="loading-message" style="text-align: center; font-size: 1.2rem; color: #777;">
+            Loading available cars...
+    </div>
+</section>
+
+<!--
+  ADD THIS SCRIPT FILE:
+  This JavaScript file will fetch and display the cars.
+-->
+<script src="Pricing.js"></script>
+</body>
+</html>

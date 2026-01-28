@@ -1,0 +1,57 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f4f6f8;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+header {
+  background: #f2f1ff;
+  box-shadow: 3px 5px 10px #88888844;
+  padding: 15px 50px;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar .logo img {
+  width: 120px;
+}
+
+.navbar .link {
+  display: flex;
+  gap: 30px;
+}
+
+.navbar .link a {
+  text-decoration: none;
+  font-weight: 600;
+  color: #333;
+}
+
+.navbar .link a:hover {
+  color: #007acc;
+}
+
+
+.user-section {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.user-section h1 {
+  color: #0b132b;
+}
+
+.reservation-card {
+  background-color: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
